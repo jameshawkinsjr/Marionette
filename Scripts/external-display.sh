@@ -41,7 +41,7 @@ unplug() {
 
 for mode in mirror externalOnly dual; do
     for appearance in light dark; do
-        xcrun simctl launch --terminate-running-process "$udid" llc.turing.Marionette \
+        xcrun simctl launch --terminate-running-process "$udid" io.devonshirelabs.marionette \
             -MarionetteUITestMode -MarionetteScenario two-displays -MarionetteAutoConnect -MarionetteExternalMode "$mode" -MarionetteAppearance "$appearance" >/dev/null
         sleep 4
         plug_in
@@ -50,7 +50,7 @@ for mode in mirror externalOnly dual; do
         unplug
     done
 done
-xcrun simctl terminate "$udid" llc.turing.Marionette || true
+xcrun simctl terminate "$udid" io.devonshirelabs.marionette || true
 echo "screenshots in $out"
 
 ( sleep 25; xcrun simctl io "$udid" screenConfig --display=2 power on >/dev/null ) &

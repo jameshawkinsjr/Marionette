@@ -13,7 +13,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 udid="$1"; test="$2"
 : "${MARIONETTE_TEST_HOST:?}" "${MARIONETTE_TEST_USER:?}" "${MARIONETTE_TEST_PASSWORD:?}"
-runner="llc.turing.Marionette.UITests.xctrunner"
+runner="io.devonshirelabs.marionette.UITests.xctrunner"
 # The runner's files can only be looked up while the simulator is booted, so boot it here rather
 # than let xcodebuild boot it and shut it down again.
 booted_here=0

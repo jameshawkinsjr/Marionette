@@ -19,7 +19,7 @@
 set -euo pipefail
 # No cd: relative paths in the arguments are the caller's.
 scripts="$(cd "$(dirname "$0")" && pwd)"
-bundle_id="llc.turing.Marionette"
+bundle_id="io.devonshirelabs.marionette"
 
 usage() { sed -n '8,11p' "$0" | sed 's/^# //' >&2; exit 2; }
 fail() { echo "error: $*" >&2; exit 1; }

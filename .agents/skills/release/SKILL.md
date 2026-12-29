@@ -5,6 +5,9 @@ description: Release a build of Marionette to App Store Connect (TestFlight) - s
 
 # Releasing a build
 
+> **In this fork, stop here:** commit, then run `Scripts/testflight.sh`. Everything below is
+> upstream's own process, which needs its CI and signing profile.
+
 The workflow, the signing script and the settings they read are described in
 [Docs/testing.md](../../../Docs/testing.md) ("Local settings", "Continuous integration and
 releases"). Invoking this skill is the

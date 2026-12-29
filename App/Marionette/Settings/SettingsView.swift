@@ -104,12 +104,15 @@ struct SettingsView: View {
                     } label: {
                         Label("Licences", systemImage: "doc.text")
                     }
-                    NavigationLink {
-                        SupportPage(support: environment.support)
-                    } label: {
-                        Label("Support Us", systemImage: "heart")
+                    // The donation is Turing Software's product, which this fork cannot sell.
+                    if environment.options.isUITestMode {
+                        NavigationLink {
+                            SupportPage(support: environment.support)
+                        } label: {
+                            Label("Support Us", systemImage: "heart")
+                        }
+                        .accessibilityIdentifier("support-us")
                     }
-                    .accessibilityIdentifier("support-us")
                 }
             }
             .navigationTitle("Settings")

@@ -4,6 +4,11 @@
   <img src="Docs/images/icon.png" width="128" alt="Marionette app icon">
 </p>
 
+> **This is a modified version** of [TuringSoftware/Marionette](https://github.com/TuringSoftware/Marionette),
+> changed since 29 December 2026: it has its own bundle ID and TestFlight script and never asks for a
+> donation, because the donation is Turing Software's product. Get the original there, and support its
+> makers there. See [This fork](#this-fork).
+
 Marionette is a remote desktop app for iPhone, iPad and iPhone Duo. It is built first for the Screen
 Sharing server that ships with every Mac, speaking Apple's own protocol, including High Performance
 mode, and works with any VNC server as a fallback.
@@ -67,6 +72,14 @@ changing that file or adding, moving or removing a source file. To sign from the
 
 On the Mac you connect to, turn on **Screen Sharing** (System Settings › General › Sharing). Turn on
 **Remote Login** as well to use SSH tunnels and file browsing.
+
+## This fork
+
+- **Send a build to TestFlight:** commit, then run `Scripts/testflight.sh`. The build number is the
+  number of commits. The script's header says what it needs. Upstream's `release` skill and
+  `Scripts/sign-archive.sh` are not used here.
+- **Take upstream's changes:** `git fetch upstream && git merge upstream/main`, then
+  `Scripts/bootstrap.sh`, then `Scripts/test.sh`.
 
 ## Documentation
 

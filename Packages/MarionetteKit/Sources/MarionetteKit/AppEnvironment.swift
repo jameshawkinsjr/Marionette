@@ -142,7 +142,8 @@ public final class AppEnvironment {
         self.library = library
         let ladder = ConnectionLadder(registry: registry, transports: transports)
         let isUITestMode = options.isUITestMode
-        let support = SupportPrompts(defaults: defaults, clock: clock, isEnabled: options.allowsSupportPrompts)
+        // This fork cannot sell Turing Software's donation, so it asks only in the UI tests.
+        let support = SupportPrompts(defaults: defaults, clock: clock, isEnabled: options.isUITestMode && options.allowsSupportPrompts)
         if let count = options.sessionCount { support.setSessionCount(count) }
         self.support = support
         sessions = SessionStore(support: support) {

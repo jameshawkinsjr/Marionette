@@ -10,9 +10,9 @@ which git ignores. `.env.example` lists the keys; a variable set in the environm
 
 | Key | What it is | Used by |
 |---|---|---|
-| `MARIONETTE_DEVELOPMENT_PROFILE` | path to a development profile that covers `llc.turing.Marionette` and the device | building for a device, `Scripts/sign-archive.sh device` |
+| `MARIONETTE_DEVELOPMENT_PROFILE` | path to a development profile that covers `io.devonshirelabs.marionette` and the device | building for a device, `Scripts/sign-archive.sh device` |
 | `MARIONETTE_DEVICE` | the device's UDID | the same |
-| `MARIONETTE_DISTRIBUTION_PROFILE` | path to an App Store profile for `llc.turing.Marionette` | `Scripts/sign-archive.sh upload` |
+| `MARIONETTE_DISTRIBUTION_PROFILE` | path to an App Store profile for `io.devonshirelabs.marionette` | `Scripts/sign-archive.sh upload` |
 | `MARIONETTE_ASC_KEY`, `MARIONETTE_ASC_ISSUER` | path to an App Store Connect API key (`AuthKey_<key id>.p8`) and its issuer ID; `MARIONETTE_ASC_KEY_ID` when the file name does not give the key ID | the same |
 | `MARIONETTE_TEST_HOST_PROFILE` | the keychain profile `Scripts/with-test-host.sh` uses without `--profile` | live tests |
 
@@ -153,7 +153,7 @@ xcodebuild build -project Marionette.xcodeproj -scheme Marionette -destination '
     -derivedDataPath DerivedData-device CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=<team id> \
     CODE_SIGN_IDENTITY="Apple Development" MARIONETTE_PROVISIONING_PROFILE=<profile uuid>
 xcrun devicectl device install app --device <device udid> DerivedData-device/Build/Products/Debug-iphoneos/Marionette.app
-xcrun devicectl device process launch --device <device udid> --terminate-existing llc.turing.Marionette
+xcrun devicectl device process launch --device <device udid> --terminate-existing io.devonshirelabs.marionette
 ```
 
 `xcrun devicectl list devices` lists the devices. Launching fails while the device is locked; the

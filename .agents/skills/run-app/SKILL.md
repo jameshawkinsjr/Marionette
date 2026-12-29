@@ -24,7 +24,7 @@ mistakes to avoid.
 1. Build once: the `build-for-testing` command under "Testing by hand" in testing.md.
 2. Install and launch with the launch arguments you need:
    `xcrun simctl install <udid> DerivedData/Build/Products/Debug-iphonesimulator/Marionette.app`, then
-   `xcrun simctl launch --terminate-running-process <udid> llc.turing.Marionette -MarionetteUITestMode -MarionetteScenario hp -MarionetteAutoConnect`.
+   `xcrun simctl launch --terminate-running-process <udid> io.devonshirelabs.marionette -MarionetteUITestMode -MarionetteScenario hp -MarionetteAutoConnect`.
    `-MarionetteUITestMode` replaces the library with seeded computers; leave it out to keep the
    simulator's own library.
 3. Look: `xcrun simctl io <udid> screenshot <file>.png`, then read the picture.

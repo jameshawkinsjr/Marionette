@@ -11,7 +11,7 @@
 # The device and the development profile come from .env (MARIONETTE_DEVICE,
 # MARIONETTE_DEVELOPMENT_PROFILE; see Scripts/env.sh), or from MARIONETTE_DEVELOPMENT_TEAM and
 # MARIONETTE_PROVISIONING_PROFILE (the profile's UUID) when both are set. The profile must cover
-# llc.turing.Marionette and the device. A locked device refuses the launch; the install has still
+# io.devonshirelabs.marionette and the device. A locked device refuses the launch; the install has still
 # succeeded.
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
@@ -48,7 +48,7 @@ xcrun devicectl device install app --device "$device" --quiet \
 
 echo "==> Launching"
 if (( $# > 0 )); then
-    xcrun devicectl device process launch --device "$device" --terminate-existing --quiet llc.turing.Marionette -- "$@" 2>&1 | redact
+    xcrun devicectl device process launch --device "$device" --terminate-existing --quiet io.devonshirelabs.marionette -- "$@" 2>&1 | redact
 else
-    xcrun devicectl device process launch --device "$device" --terminate-existing --quiet llc.turing.Marionette 2>&1 | redact
+    xcrun devicectl device process launch --device "$device" --terminate-existing --quiet io.devonshirelabs.marionette 2>&1 | redact
 fi

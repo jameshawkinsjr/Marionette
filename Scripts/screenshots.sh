@@ -24,7 +24,7 @@ MATRIX=(
 FILTER="${1:-}"
 DERIVED="DerivedData"
 OUTPUT="Artifacts/screenshots"
-RUNNER_BUNDLE_ID="llc.turing.Marionette.UITests.xctrunner"
+RUNNER_BUNDLE_ID="io.devonshirelabs.marionette.UITests.xctrunner"
 
 if command -v xcodegen >/dev/null 2>&1; then
     xcodegen generate --quiet

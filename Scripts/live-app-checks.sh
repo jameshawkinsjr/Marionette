@@ -18,7 +18,7 @@ udid="$1"; shift
 tests=("$@")
 [[ ${#tests[@]} -eq 0 ]] && tests=(testSessionSelectLogInAsSelf testNativeFileSend testClipboardBothWays)
 : "${MARIONETTE_TEST_HOST:?}" "${MARIONETTE_TEST_USER:?}" "${MARIONETTE_TEST_PASSWORD:?}" "${MARIONETTE_MAC_SHELL:?}"
-runner="llc.turing.Marionette.UITests.xctrunner"
+runner="io.devonshirelabs.marionette.UITests.xctrunner"
 mac() { $MARIONETTE_MAC_SHELL "$1"; }
 
 xcrun simctl boot "$udid" 2>/dev/null
@@ -59,7 +59,7 @@ for test in "${tests[@]}"; do
         ;;
     testNativeFileSend)
         name="marionette-live-upload-$nonce.txt"
-        container="$(xcrun simctl get_app_container "$udid" llc.turing.Marionette data)"
+        container="$(xcrun simctl get_app_container "$udid" io.devonshirelabs.marionette data)"
         mkdir -p "$container/Documents"
         echo "sent from Marionette at $nonce" > "$container/Documents/$name"
         run "$test" TEST_RUNNER_MARIONETTE_UPLOAD_NAME="$name" || status=1
@@ -106,7 +106,7 @@ for test in "${tests[@]}"; do
         # the Mac keeps its own. MARIONETTE_DRAG_NAME and MARIONETTE_DRAG_POSITION say which file
         # and where in the picture it is, if not where the test expects it.
         name="${MARIONETTE_DRAG_NAME:-wfh-drag-test.txt}"
-        container="$(xcrun simctl get_app_container "$udid" llc.turing.Marionette data)"
+        container="$(xcrun simctl get_app_container "$udid" io.devonshirelabs.marionette data)"
         rm -f "$container/Documents/$name"
         before="$(mac "wc -c < ~/Desktop/$name" 2>/dev/null | tr -d ' ')"
         if [[ -z "$before" ]]; then echo "    Mac: ~/Desktop/$name is not there to drag"; status=1; continue; fi
@@ -115,7 +115,7 @@ for test in "${tests[@]}"; do
         if [[ "$after" == "$before" ]]; then echo "    Mac: ~/Desktop/$name is still there ($after bytes)"
         else echo "    Mac: ~/Desktop/$name was $before bytes and is now '${after:-gone}'"; status=1; fi
         # Running the test installs the app afresh, which gives it a new container.
-        container="$(xcrun simctl get_app_container "$udid" llc.turing.Marionette data)"
+        container="$(xcrun simctl get_app_container "$udid" io.devonshirelabs.marionette data)"
         got="$(wc -c < "$container/Documents/$name" 2>/dev/null | tr -d ' ')"
         if [[ "$got" == "$before" ]]; then echo "    device: $name arrived whole ($got bytes)"
         else echo "    device: $name is '${got:-missing}' bytes, not $before"; status=1; fi

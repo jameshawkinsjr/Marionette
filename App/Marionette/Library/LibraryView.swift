@@ -109,7 +109,7 @@ struct LibraryView: View {
                 showSettings: { BarButtonTipPresenter.dismissShown { showsSettings = true } },
                 showSSHKeys: { BarButtonTipPresenter.dismissShown { showsSSHKeys = true } },
                 showHelp: { BarButtonTipPresenter.dismissShown { helpTopic = .enableScreenSharing } },
-                showSupport: showSupport
+                showSupport: environment.options.isUITestMode ? { showSupport() } : nil
             ) : nil
         }
     }

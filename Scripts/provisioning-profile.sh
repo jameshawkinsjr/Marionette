@@ -12,7 +12,7 @@
 # A development profile must allow debugging and, when a device is given, include it. An App Store
 # profile must list no devices.
 set -euo pipefail
-bundle_id="llc.turing.Marionette"
+bundle_id="io.devonshirelabs.marionette"
 
 kind="${1:-}"
 profile="${2:-}"
